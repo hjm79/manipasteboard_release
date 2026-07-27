@@ -140,13 +140,15 @@ PDF·Office 문서·동영상·음악의 내용 자체를 앱 안에서 재생�
 | `{clipboard1}` | 직전 텍스트 이력 |
 | `{clipboard2}`~`{clipboard99}` | 더 이전의 텍스트 이력 |
 | `{date}`, `{time}`, `{datetime}` | 실행 시점의 날짜와 시간 |
-| `{newline}` | 문장 안 줄바꿈 |
+| `{newline}` | 문장 안 줄바꿈. 빈 줄을 만들려면 `{newline}{newline}`처럼 두 번 입력 |
 | `{tab}` | 실제 Tab 키를 눌러 다음 입력칸으로 이동 |
 | `{enter}` | 실제 Enter 키 실행, 본문 중간·여러 위치 사용 가능 |
 | `{tabtext}` | 이동하지 않고 문장 안에 탭 문자 삽입 |
 | `{cursor}` | 입력 후 커서를 놓을 위치 |
 
 기존 오타 호환을 위해 `{cliboard1}` 형식도 설정에서 허용할 수 있습니다. 감지된 민감정보는 기본적으로 클립보드 변수에서 제외됩니다.
+
+주소·전화번호·요구사항처럼 여러 줄 양식을 만들 때는 `{newline}`을 사용합니다. 예: `주소: {clipboard2} {clipboard1}{newline}{newline}전화번호: {clipboard0}{newline}{newline}요구사항:{newline}{cursor}`. 자동 치환에서도 줄바꿈은 임시 클립보드 붙여넣기로 보존하며, `{enter}`처럼 폼 제출 키로 처리하지 않습니다.
 
 클립보드 텍스트의 일부만 가져오려면 변수 뒤에 필터를 붙입니다.
 
