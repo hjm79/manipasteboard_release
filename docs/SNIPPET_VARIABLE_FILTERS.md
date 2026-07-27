@@ -111,6 +111,16 @@ mani paste board 스니펫에서는 현재 클립보드나 이전 텍스트 이�
 
 정규식 패턴은 최대 500자이고 한 번의 매칭은 최대 100ms까지만 실행됩니다. 복잡하거나 잘못된 정규식 때문에 앱 전체가 멈추는 것을 방지하기 위한 제한입니다.
 
+## 줄바꿈 양식 만들기
+
+문장 안에서 줄을 바꾸려면 `{newline}`을 사용합니다. 빈 줄은 `{newline}`을 두 번 넣습니다.
+
+```text
+주소: {clipboard2} {clipboard1}{newline}{newline}전화번호: {clipboard0}{newline}{newline}요구사항:{newline}{cursor}
+```
+
+`{newline}`은 문장 안 줄바꿈이고, `{enter}`는 실제 Enter 키입니다. 자동 치환에서도 `{newline}`은 폼 제출 키로 처리하지 않고 임시 클립보드 붙여넣기로 줄바꿈을 보존합니다.
+
 ## Tab·Enter 동작과 함께 사용하기
 
 추출 결과와 실제 키 입력을 순서대로 조합할 수 있습니다.
